@@ -75,15 +75,6 @@ export const Hero = () => {
           </a>
           <span className="text-[#1e2433]">/</span>
           <a
-            href="https://linkedin.com/in/steven-munozl"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#94a3b8] hover:text-[#10b981] transition-colors"
-          >
-            LinkedIn
-          </a>
-          <span className="text-[#1e2433]">/</span>
-          <a
             href="#/blog"
             className="text-[#94a3b8] hover:text-[#10b981] transition-colors"
           >

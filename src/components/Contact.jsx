@@ -12,12 +12,6 @@ export const Contact = () => {
       href: 'https://github.com/zer0sh',
     },
     {
-      key: 'linkedin',
-      label: 'LinkedIn',
-      value: 'linkedin.com/in/steven-munozl',
-      href: 'https://www.linkedin.com/in/steven-munozl',
-    },
-    {
       key: 'discord',
       label: 'Discord',
       value: 'stephem.dev',
@@ -36,11 +30,6 @@ export const Contact = () => {
       protocol: lang === 'es' ? 'PROYECTOS' : 'PROJECTS',
       status: lang === 'es' ? 'EXPLORAR CÓDIGO' : 'EXPLORE REPOS',
       dotBg: 'bg-[#10b981]',
-    },
-    linkedin: {
-      protocol: lang === 'es' ? 'PERFIL' : 'PROFILE',
-      status: lang === 'es' ? 'CONECTEMOS' : "LET'S CONNECT",
-      dotBg: 'bg-[#38bdf8]',
     },
     discord: {
       protocol: lang === 'es' ? 'COMUNIDAD' : 'COMMUNITY',
@@ -69,7 +58,7 @@ export const Contact = () => {
         {t('contact.description')}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {channels.map((ch) => {
           const meta = channelMeta[ch.key];
           return (

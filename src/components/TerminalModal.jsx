@@ -105,7 +105,7 @@ export const TerminalModal = ({ isOpen, onClose }) => {
         newEntries.push({
           type: 'output',
           text: [
-            'OPERATOR: Steven Muñoz (zer0sh)',
+            'OPERATOR: Steven ML (zer0sh)',
             'ROLE:     Site Reliability Engineer & Platform Engineer',
             'LOCATION: Colombia',
             'FOCUS:    Kubernetes, Cloud Infrastructure, High-Reliability Systems, Observability',

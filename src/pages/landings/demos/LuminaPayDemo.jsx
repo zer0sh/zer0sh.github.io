@@ -117,7 +117,7 @@ export const LuminaPayDemo = () => {
               <div className="flex justify-between items-end">
                 <div>
                   <div className="text-[10px] uppercase opacity-70">Titular</div>
-                  <div className="font-semibold text-sm">STEVEN MUÑOZ</div>
+                  <div className="font-semibold text-sm">STEVEN ML</div>
                 </div>
                 <div className="text-right">
                   <div className="text-[10px] uppercase opacity-70">Balance</div>

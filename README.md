@@ -143,18 +143,6 @@ npm run generate-index
 npm run build
 ```
 
-### Documentación completa
-
-Ver [`docs/blog.md`](./docs/blog.md).
-
----
-
-## 📸 Capturas
-
-Vista principal del home (`/en`):
-
-![Home](/docs/screenshots/home.png)
-
 ---
 
 ## 🧪 Problemas conocidos
@@ -178,4 +166,4 @@ Vista principal del home (`/en`):
 
 ## ✨ Autor
 
-Steven Muñoz
+Steven ML

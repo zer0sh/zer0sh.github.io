@@ -31,17 +31,17 @@ const LanguageSyncer = () => {
     const effectiveLang = routeLang === 'es' || routeLang === 'en' ? routeLang : currentCtxLang;
 
     if (isLandings) {
-      document.title = 'Steven Muñoz // Galería de Landings (Zero Edition)';
+      document.title = 'Steven ML // Galería de Landings (Zero Edition)';
     } else if (isBlog) {
       document.title =
         effectiveLang === 'es'
-          ? 'Steven Muñoz // Notas de Campo SRE & Artículos'
-          : 'Steven Muñoz // SRE Field Notes & Articles';
+          ? 'Steven ML // Notas de Campo SRE & Artículos'
+          : 'Steven ML // SRE Field Notes & Articles';
     } else {
       document.title =
         effectiveLang === 'es'
-          ? 'Steven Muñoz // zer0sh — Ingeniero de Fiabilidad de Sitios (SRE)'
-          : 'Steven Muñoz // zer0sh — Site Reliability Engineer';
+          ? 'Steven ML // zer0sh — Ingeniero de Fiabilidad de Sitios (SRE)'
+          : 'Steven ML // zer0sh — Site Reliability Engineer';
     }
   }, [location.pathname, changeLang, currentCtxLang]);
 

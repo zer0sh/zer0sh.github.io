@@ -40,8 +40,8 @@ draw.text((64, 40), "INFRASTRUCTURE", font=watermark_font, fill=ghost_color)
 draw.ellipse([(64, 86), (74, 96)], fill=text_green)
 draw.text((88, 82), "RUNTIME // SRE_NODE_0 · AVAILABILITY: 99.99% · LATENCY: 12MS", font=mono_font, fill=text_green)
 
-# Main Title: STEVEN MUÑOZ
-draw.text((64, 140), "STEVEN MUÑOZ", font=title_font, fill=text_white)
+# Main Title: STEVEN ML
+draw.text((64, 140), "STEVEN ML", font=title_font, fill=text_white)
 
 # Handle & Role
 draw.text((64, 225), "zer0sh — Site Reliability Engineer", font=subtitle_font, fill=text_green)

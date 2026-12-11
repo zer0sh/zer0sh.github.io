@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { SreFlowDiagram } from './SreFlowDiagram';
 
 export const About = () => {
   const { t, lang } = useLanguage();
@@ -32,37 +33,7 @@ export const About = () => {
           </span>
         </div>
 
-        <div className="bg-[#0c0e14] border border-[#131722] p-4 sm:p-5 overflow-x-auto text-[0.68rem] sm:text-[0.78rem] font-mono leading-relaxed text-[#10b981]">
-          <pre className="whitespace-pre m-0">
-{lang === 'es'
-? `+-- CÓMO ABORDO LOS PROBLEMAS EN PRODUCCIÓN -----------------------------------------+
-|                                                                                   |
-|  [MÉTRICAS Y LOGS EN VIVO]                                                        |
-|         |                                                                         |
-|         +--> [PREVENCIÓN TEMPRANA] ---------> [AJUSTES ANTES DE QUE SE ROMPA]     |
-|         |                                              |                          |
-|         v                                              v                          |
-|  [ALERTA O INCIDENTE] -------> [REVISAR CON CALMA] -> [ENCONTRAR LA CAUSA REAL]   |
-|                                                              |                    |
-|                                                              v                    |
-|  [MENOS TRABAJO MANUAL] <----- [GITOPS Y CI/CD] <---- [AUTOMATIZAR LA SOLUCIÓN]   |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+`
-: `+-- HOW I APPROACH PROBLEMS IN PRODUCTION ------------------------------------------+
-|                                                                                   |
-|  [REAL-TIME METRICS & LOGS]                                                       |
-|         |                                                                         |
-|         +--> [EARLY ANOMALY DETECTION] -----> [PREVENTIVE HARDENING]              |
-|         |                                              |                          |
-|         v                                              v                          |
-|  [LIVE INCIDENT / ALERT] ----> [CALM INVESTIGATION] -> [FINDING THE ROOT CAUSE]   |
-|                                                              |                    |
-|                                                              v                    |
-|  [NO REPETITIVE TOIL] <------- [GITOPS & CI/CD] <----- [AUTOMATE THE FIX]         |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+`}
-          </pre>
-        </div>
+        <SreFlowDiagram lang={lang} />
       </div>
     </section>
   );
