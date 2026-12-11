@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Direction J // Design System Specification & Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --color-ground: #07080b;
@@ -16,6 +19,7 @@
       --color-white: #ffffff;
       --color-slate: #64748b;
       --color-dim: #8e99a8;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -348,8 +352,8 @@
       </div>
 
       <div class="type-spec">
-        <div class="type-label">Display Headline // clamp(3rem, 7vw, 5.5rem) · font-extrabold</div>
-        <div style="font-size: 2.8rem; font-weight: 800; line-height: 0.95; text-transform: uppercase; color: #ffffff;">
+        <div class="type-label">Display Headline // Space Grotesk · clamp(3rem, 7vw, 5.5rem) · font-extrabold</div>
+        <div style="font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; line-height: 0.95; text-transform: uppercase; color: #ffffff;">
           Steven ML
         </div>
       </div>
