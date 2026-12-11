@@ -1,0 +1,113 @@
+{
+  "$schema": "/schemas/architecture-v1.json",
+  "project": "criolle-pill",
+  "version": "1.0.0",
+  "title": "FLOATING LINUX DESKTOP AI ASSISTANT (GTK4 + MULTI-ENGINE)",
+  "zones": [
+    { "id": "desktop", "label": "ZONE // 01: DESKTOP UI & INTERACTION" },
+    { "id": "core", "label": "ZONE // 02: SESSION & ROUTING LAYER" },
+    { "id": "engines", "label": "ZONE // 03: AI AGENT ENGINES" }
+  ],
+  "nodes": [
+    {
+      "id": "notch-pill",
+      "zone": "desktop",
+      "col": 0,
+      "badge": "GTK4 + LIBADWAITA",
+      "label": "Floating Notch & Pill",
+      "status": "NONBLOCKING",
+      "color": "emerald",
+      "details": ["Collapses to screen edge notch", "Wayland / GNOME & Hyprland ready"]
+    },
+    {
+      "id": "chat-panel",
+      "zone": "desktop",
+      "col": 1,
+      "badge": "STREAMING UI",
+      "label": "Chat & Markdown Panel",
+      "status": "STREAMING",
+      "color": "cyan",
+      "details": ["Tables, code blocks & @files", "Live tool status & instant Stop"]
+    },
+    {
+      "id": "tray-bg",
+      "zone": "desktop",
+      "col": 2,
+      "badge": "ASYNC WORKFLOW",
+      "label": "Tray & /bg Tasks",
+      "status": "BACKGROUND",
+      "color": "amber",
+      "details": ["Parallel read-only /bg sessions", "System tray & desktop alerts"]
+    },
+    {
+      "id": "local-server",
+      "zone": "core",
+      "col": 0,
+      "badge": "PYTHON BACKEND",
+      "label": "Local Pill Server",
+      "status": "ACTIVE",
+      "color": "emerald",
+      "details": ["Lightweight local IPC & streaming", "No Electron, no web view"]
+    },
+    {
+      "id": "session-mgr",
+      "zone": "core",
+      "col": 1,
+      "badge": "CONTEXT STATE",
+      "label": "Session & Guidelines",
+      "status": "PERSISTENT",
+      "color": "cyan",
+      "details": ["Isolated session per engine", "Shared Markdown rules & history"]
+    },
+    {
+      "id": "connector-hub",
+      "zone": "core",
+      "col": 2,
+      "badge": "ADAPTER LAYER",
+      "label": "Unified Engine Bridge",
+      "status": "ROUTING",
+      "color": "amber",
+      "details": ["Hot-switch between engines", "Model & effort configuration"]
+    },
+    {
+      "id": "claude-agy",
+      "zone": "engines",
+      "col": 0,
+      "badge": "AGENT CLI",
+      "label": "Claude & AGY",
+      "status": "CONNECTED",
+      "color": "emerald",
+      "details": ["Claude Code & Antigravity engines", "Full tool use & reasoning effort"]
+    },
+    {
+      "id": "opencode-cli",
+      "zone": "engines",
+      "col": 1,
+      "badge": "AGENT CLI",
+      "label": "OpenCode Engine",
+      "status": "CONNECTED",
+      "color": "cyan",
+      "details": ["OpenCode CLI session bridge", "Resume directly in terminal"]
+    },
+    {
+      "id": "ollama-local",
+      "zone": "engines",
+      "col": 2,
+      "badge": "LOCAL LLM",
+      "label": "Ollama Engine",
+      "status": "ON-DEVICE",
+      "color": "amber",
+      "details": ["Local models with file/shell tools", "Auto-discovers models from server"]
+    }
+  ],
+  "flows": [
+    { "from": "notch-pill", "to": "chat-panel", "type": "control", "status": "active" },
+    { "from": "chat-panel", "to": "tray-bg", "type": "data", "status": "active" },
+    { "from": "chat-panel", "to": "local-server", "type": "data", "status": "active" },
+    { "from": "local-server", "to": "session-mgr", "type": "control", "status": "active" },
+    { "from": "session-mgr", "to": "connector-hub", "type": "data", "status": "active" },
+    { "from": "connector-hub", "to": "claude-agy", "type": "data", "status": "active" },
+    { "from": "connector-hub", "to": "opencode-cli", "type": "data", "status": "active" },
+    { "from": "connector-hub", "to": "ollama-local", "type": "data", "status": "active" }
+  ]
+}
