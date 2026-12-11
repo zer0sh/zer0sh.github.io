@@ -5,6 +5,76 @@ import { useLanguage } from '../context/LanguageContext';
 
 const README_CACHE = {};
 
+const resolveRepoUrl = (url, repoName, isImage = false) => {
+  if (!url || /^(https?:|mailto:|#)/i.test(url)) return url;
+  const cleanPath = url.replace(/^\.\//, '');
+  if (isImage) {
+    return `https://raw.githubusercontent.com/zer0sh/${repoName}/main/${cleanPath}`;
+  }
+  return `https://github.com/zer0sh/${repoName}/blob/main/${cleanPath}`;
+};
+
+const extractAttr = (attrs, name) => {
+  const match = attrs.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, 'i'));
+  return match ? match[1] : '';
+};
+
+const preprocessReadmeMarkdown = (markdown, repoName) => {
+  if (!markdown) return '';
+
+  // Split by fenced code blocks so we never alter code examples
+  const segments = markdown.split(/(```[\s\S]*?```)/g);
+
+  return segments
+    .map((segment, idx) => {
+      if (idx % 2 === 1) return segment;
+
+      let out = segment;
+
+      // Linked images: <a href="..."><img src="..." alt="..."></a>
+      out = out.replace(
+        /<a\s+([^>]*?)>\s*<img\s+([^>]*?)\s*\/?>\s*<\/a>/gi,
+        (_, aAttrs, imgAttrs) => {
+          const href = resolveRepoUrl(extractAttr(aAttrs, 'href'), repoName, false);
+          const src = resolveRepoUrl(extractAttr(imgAttrs, 'src'), repoName, true);
+          const alt = extractAttr(imgAttrs, 'alt') || 'badge';
+          return `[![${alt}](${src})](${href})`;
+        }
+      );
+
+      // Standalone <img> tags
+      out = out.replace(/<img\s+([^>]*?)\s*\/?>/gi, (_, imgAttrs) => {
+        const src = resolveRepoUrl(extractAttr(imgAttrs, 'src'), repoName, true);
+        const alt = extractAttr(imgAttrs, 'alt') || 'image';
+        return `![${alt}](${src})`;
+      });
+
+      // Standard <a href="...">text</a>
+      out = out.replace(/<a\s+([^>]*?)>([\s\S]*?)<\/a>/gi, (_, aAttrs, text) => {
+        const href = resolveRepoUrl(extractAttr(aAttrs, 'href'), repoName, false);
+        return `[${text.trim()}](${href})`;
+      });
+
+      // Captions & line breaks
+      out = out.replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, text) => `\n*${text.trim()}*\n`);
+      out = out.replace(/<br\s*\/?>/gi, '\n');
+
+      // Strip layout wrapper tags (<p align="center">, <div>, <center>, etc.)
+      out = out.replace(/<\/?(p|div|center|span)(\s+[^>]*)?>/gi, '\n');
+
+      // Resolve relative Markdown images and links
+      out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+        return `![${alt}](${resolveRepoUrl(url.trim(), repoName, true)})`;
+      });
+      out = out.replace(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) => {
+        return `[${text}](${resolveRepoUrl(url.trim(), repoName, false)})`;
+      });
+
+      return out.replace(/\n{3,}/g, '\n\n');
+    })
+    .join('');
+};
+
 const CodeSnippet = ({ children }) => {
   const [copied, setCopied] = useState(false);
   const codeRef = useRef(null);
@@ -247,17 +317,29 @@ export const ProjectReadmeModal = ({ isOpen, onClose, repoName, projectTitle }) 
                 remarkPlugins={[remarkGfm]}
                 components={{
                   pre: ({ children }) => <CodeSnippet>{children}</CodeSnippet>,
-                  img: ({ src, alt }) => (
-                    <img
-                      src={src}
-                      alt={alt || 'Specification asset'}
-                      className="max-w-full h-auto border border-[#131722] my-4"
-                      loading="lazy"
-                    />
+                  a: ({ href, children }) => (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {children}
+                    </a>
                   ),
+                  img: ({ src, alt }) => {
+                    const isBadge = src && src.includes('img.shields.io');
+                    return (
+                      <img
+                        src={src}
+                        alt={alt || 'Specification asset'}
+                        className={
+                          isBadge
+                            ? 'inline-block h-5 w-auto m-0 mr-1.5 align-middle border-0'
+                            : 'max-w-full h-auto border border-[#131722] my-4 rounded-sm'
+                        }
+                        loading="lazy"
+                      />
+                    );
+                  },
                 }}
               >
-                {content}
+                {preprocessReadmeMarkdown(content, repoName)}
               </ReactMarkdown>
             </div>
           )}

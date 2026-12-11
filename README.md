@@ -1,109 +1,82 @@
-# 🌐 Zero Portfolio
+# 🌐 zer0sh // SRE & Systems Portfolio
 
-Portfolio personal construido con React, enfocado en diseño, animaciones
-y una experiencia fluida.
+Portfolio personal de **Steven ML (`zer0sh`)** construido con React y Tailwind CSS, enfocado en ingeniería de sistemas, confiabilidad (SRE), automatización Linux y documentación técnica.
 
-------------------------------------------------------------------------
+---
+
+## ✨ Características principales
+
+- **Diseño Dark Telemetry:** paleta `#07080b` / `#0c0e14` con acentos `#10b981` y tipografía `Space Grotesk` + monoespaciada. Incluye guía de estilos en `/style-guide.html`.
+- **Bilingüe (`EN` / `ES`):** soporte completo de idioma con rutas `/#/en` y `/#/es`.
+- **Topología SRE interactiva:** diagrama SVG animado con filtro por ruta (Preventiva / Incidente) e inspector de nodos y herramientas (`SreFlowDiagram`).
+- **Featured Projects:** proyectos organizados en lotes con vista de *Preview*, *Topology*, *Specs* y visor de `README` en modal (`criolle-pill`, `k3s-lab`, `universal-appimage-installer`, `sunim-tui`, `zer0sh-site-health-monitor`, `gh-runner-selfhosted-docker`, `cms-local-envs`, `dotfiles`).
+- **Terminal interactivo y atajos:** modal tipo terminal (`whoami`, `uptime`, etc.), minimapa de secciones y navegación con teclado.
+- **Secciones adicionales:** Blog técnico en Markdown (`/#/blog`), Galería de Landings (`/#/landings`) y constructor de CV (`/cv`).
+
+---
 
 ## 🚀 Tecnologías
 
--   React
--   JavaScript (ES6+)
--   CSS / Tailwind (si aplica)
--   GitHub Pages (deploy)
+- **Frontend:** React 18, React Router DOM 7 (`HashRouter`), Tailwind CSS 3 (`@tailwindcss/typography`)
+- **Blog / Markdown:** `react-markdown`, `remark-gfm`, `yaml`
+- **Build & Tooling:** `react-scripts`, Node.js (>= 18), Makefile, Python (Pillow para OG image)
+- **CI/CD & Hosting:** GitHub Actions + GitHub Pages
 
-------------------------------------------------------------------------
+---
 
 ## ⚙️ Instalación
 
-Clona el repositorio e instala dependencias:
+Clona el repositorio e instala las dependencias:
 
-``` bash
-git clone https://github.com/zer0sh/zer0sh.github.io.git
-cd zer0sh.github.io
+```bash
+git clone https://github.com/zer0sh/zer0-sh.github.io.git
+cd zer0-sh.github.io
 npm install
 ```
 
-------------------------------------------------------------------------
+---
 
 ## ▶️ Ejecutar en desarrollo
 
-``` bash
+```bash
 npm start
+# o usando Makefile (inyecta tag y commit de build):
+make dev
 ```
 
-La app estará disponible en:
+La aplicación estará disponible en `http://localhost:3000`.
 
-http://localhost:3000
-
-------------------------------------------------------------------------
+---
 
 ## 🏗️ Build para producción
 
-``` bash
+```bash
 npm run build
+# o usando Makefile:
+make build
 ```
 
-Esto generará la carpeta:
+Antes de compilar, `prebuild` ejecuta automáticamente `npm run generate-index` para actualizar `public/blog-posts/index.json`. La salida se genera en `/build`.
 
-/build
-
-------------------------------------------------------------------------
+---
 
 ## 🌍 Deploy (GitHub Pages)
 
-Este proyecto se despliega automáticamente usando GitHub Actions.
+El proyecto se despliega automáticamente mediante GitHub Actions al hacer push a `main`, publicando el resultado en la rama `gh-pages`.
 
-### Flujo:
-
-1.  Hacer cambios\
-2.  Commit y push:
-
-``` bash
-git add .
-git commit -m "update"
-git push origin main
-```
-
-3.  GitHub Actions:
-    -   construye el proyecto
-    -   publica en la rama `gh-pages`
-
-------------------------------------------------------------------------
-
-## ⚠️ Rutas en GitHub Pages
-
-Este proyecto usa `HashRouter` para evitar problemas de rutas.
-
-Ejemplo:
-
-https://zer0sh.github.io/#/es
-
-------------------------------------------------------------------------
-
-## 🌙 Tema
-
--   🌞 Light (Naruto theme)\
--   🌑 Dark (Obito theme)
-
-El tema se guarda en `localStorage`.
-
-------------------------------------------------------------------------
+Se usa `HashRouter` para compatibilidad con rutas en GitHub Pages (por ejemplo, `https://zer0sh.github.io/#/es`).
 
 ---
 
 ## 📝 Blog
 
-El blog usa archivos Markdown planos en `public/blog-posts/`.  
-Se renderizan con `react-markdown` + `remark-gfm`.
+Los artículos viven en `public/blog-posts/` como archivos Markdown con frontmatter YAML y se renderizan con `react-markdown` + `remark-gfm`.
 
 ### Crear un post nuevo
 
 ```bash
 npm run new-post
 ```
-
-Sigue las instrucciones interactivas (slug, título, categoría, extracto, imagen de portada).
 
 ### Estructura de un post
 
@@ -120,50 +93,47 @@ coverAlt: "Descripción de la portada"            # opcional
 Contenido del post en Markdown.
 ```
 
-### Imágenes
-
-- **Portada**: se define en el frontmatter (`coverImage`) y se muestra al entrar al post.
-- **Inline**: se renderizan con caption si tienen `title`, loading lazy y bordes redondeados.
-
-```
-![Descripción](/blog-posts/images/ejemplo.jpg)
-```
-
-```
-![Descripción](/blog-posts/images/ejemplo.jpg "Texto del caption")
-```
-
-### Generar el índice
-
-El `index.json` se genera automáticamente antes del build:
+### Generar el índice manualmente
 
 ```bash
 npm run generate-index
-# o simplemente:
-npm run build
 ```
 
 ---
 
-## 🧪 Problemas conocidos
+## 🛠️ Scripts disponibles (`scripts/`)
 
--   Algunas vulnerabilidades provienen de dependencias internas
-    (`react-scripts`)
--   No afectan el funcionamiento del proyecto
+- `generate-index.js`: genera `public/blog-posts/index.json` a partir de los posts en Markdown.
+- `generate-post.js`: asistente CLI interactivo para crear nuevos artículos.
+- `generate-version.js`: obtiene versión/tag de build usado por el `Makefile`.
+- `generate-og-image.py`: regenera `public/images/og-preview.png`.
+- `generate-terminal-svg.js`: utilidad para generar ilustraciones SVG estilo terminal para artículos.
 
-------------------------------------------------------------------------
+---
 
 ## 📦 Estructura
 
-    src/
-     ├── components/
-     ├── context/
-     ├── pages/
-     ├── styles/
-     └── App.jsx
+```text
+├── public/
+│   ├── blog-posts/       # Artículos Markdown e index.json
+│   ├── cv/               # Constructor de CV (/cv)
+│   ├── images/           # Avatar, OG preview y capturas de proyectos
+│   ├── index.html
+│   └── style-guide.html  # Guía de estilos HTML
+├── scripts/              # Generadores de índice, posts, versión y assets
+└── src/
+    ├── components/       # Hero, About, SreFlowDiagram, Projects, Blog, Contact, Footer, Modals
+    ├── context/          # LanguageContext (EN/ES) y ThemeContext
+    ├── data/             # Datos estáticos (landings, etc.)
+    ├── icons/            # Iconos SVG
+    ├── pages/            # Home, Blog, Landings (+ demos) y NotFound
+    ├── App.jsx
+    ├── index.css
+    └── index.jsx
+```
 
-------------------------------------------------------------------------
+---
 
 ## ✨ Autor
 
-Steven ML
+**Steven ML** (`zer0sh`)
