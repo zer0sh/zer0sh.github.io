@@ -115,9 +115,31 @@ const TOPOLOGIES = {
 |  [~/.local/share/applications] <--- [XDG Desktop Launcher Generator]      |
 |  [~/.applications/installed]   <--- [Zero-Privilege Binary Deployment]   |
 +--------------------------------------------------------------------------+`,
+
+  'criolle-pill': `+-- FLOATING LINUX DESKTOP AI ASSISTANT (GTK4 + LIBADWAITA) ---------------+
+| [Edge Notch / Floating Pill] ---> [Unix Socket / Local Backend Server]   |
+|                                            |                             |
+|        +-----------------------------------+-------------------+         |
+|        v                                   v                   v         |
+| [Claude Code CLI]                   [OpenCode CLI]      [Ollama API]     |
+|  - Streaming & Tools                 - Session Resume    - Local Models  |
+|        |                                   |                   |         |
+|        +-----------------------------------+-------------------+         |
+|                                            |                             |
+|                                            v                             |
+| [Read-Only /bg Tasks (max 3)] <--- [Markdown & Tables] <--- [Wayland]    |
++--------------------------------------------------------------------------+`,
 };
 
 const PROJECT_METADATA = {
+  'criolle-pill': {
+    image: '/images/projects/criolle-pill.png',
+    badge: 'PYTHON // GTK4 // LIBADWAITA',
+    tagline: 'FLOATING DESKTOP AGENT CHAT (NO ELECTRON)',
+    branch: 'git:(main)',
+    runtime: 'Python 3.10+ / GTK4 & Libadwaita (Wayland)',
+    telemetry: 'Claude Code · OpenCode · Ollama · /bg Tasks',
+  },
   'universal-appimage-installer': {
     image: '/images/projects/universal-appimage-installer.png',
     badge: 'RUST // TUI // XDG_DESKTOP',
@@ -182,14 +204,14 @@ const BATCHES = [
     lotNumber: '01',
     badge: 'CORE_SYSTEMS',
     label: 'Core Infrastructure & Tools',
-    keys: ['project1', 'project7', 'project2', 'project3'],
+    keys: ['project8', 'project1', 'project7', 'project2'],
   },
   {
     id: 'batch-infra',
     lotNumber: '02',
     badge: 'PLATFORM_&_ENVIRONMENT',
     label: 'Platform & Environment Automation',
-    keys: ['project5', 'project4', 'project6'],
+    keys: ['project3', 'project5', 'project4', 'project6'],
   },
 ];
 

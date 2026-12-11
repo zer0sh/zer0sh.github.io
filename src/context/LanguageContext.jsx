@@ -253,6 +253,13 @@ const translations = {
         tags: ['Rust', 'AppImage', 'XDG Desktop', 'TUI', 'Wayland', 'Linux'],
         link: 'https://github.com/zer0sh/universal-appimage-installer',
       },
+      project8: {
+        name: 'criolle-pill',
+        domain: 'Floating Desktop AI Assistant (GTK4 + Python)',
+        description: 'A lightweight floating notch/chat for coding agents on the Linux desktop (GNOME Wayland & Hyprland). Connects to Claude Code, OpenCode, and Ollama natively with GTK4 + Libadwaita—no Electron.',
+        tags: ['Python', 'GTK4', 'Libadwaita', 'Wayland', 'Claude Code', 'Ollama'],
+        link: 'https://github.com/zer0sh/criolle-pill',
+      },
     },
     dispatches: {
       kicker: 'NOTES & EXPERIENCES',
@@ -545,6 +552,13 @@ const translations = {
         description: 'Herramienta de terminal interactiva (uai) desarrollada en Rust para descargar, inspeccionar e instalar paquetes AppImage con extracción segura sin ejecución e integración nativa con el escritorio XDG.',
         tags: ['Rust', 'AppImage', 'Integración XDG', 'TUI', 'Wayland / X11', 'Linux'],
         link: 'https://github.com/zer0sh/universal-appimage-installer',
+      },
+      project8: {
+        name: 'criolle-pill',
+        domain: 'Asistente Flotante para Escritorio Linux (GTK4 + Python)',
+        description: 'Un chat flotante tipo notch para agentes de código en Linux (GNOME Wayland e Hyprland). Se conecta a Claude Code, OpenCode y Ollama de forma nativa con GTK4 + Libadwaita, sin Electron.',
+        tags: ['Python', 'GTK4', 'Libadwaita', 'Wayland', 'Claude Code', 'Ollama'],
+        link: 'https://github.com/zer0sh/criolle-pill',
       },
     },
     dispatches: {
