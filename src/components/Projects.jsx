@@ -116,18 +116,18 @@ const TOPOLOGIES = {
 |  [~/.applications/installed]   <--- [Zero-Privilege Binary Deployment]   |
 +--------------------------------------------------------------------------+`,
 
-  'criolle-pill': `+-- FLOATING LINUX DESKTOP AI ASSISTANT (GTK4 + LIBADWAITA) ---------------+
-| [Edge Notch / Floating Pill] ---> [Unix Socket / Local Backend Server]   |
-|                                            |                             |
-|        +-----------------------------------+-------------------+         |
-|        v                                   v                   v         |
-| [Claude Code CLI]                   [OpenCode CLI]      [Ollama API]     |
-|  - Streaming & Tools                 - Session Resume    - Local Models  |
-|        |                                   |                   |         |
-|        +-----------------------------------+-------------------+         |
-|                                            |                             |
-|                                            v                             |
-| [Read-Only /bg Tasks (max 3)] <--- [Markdown & Tables] <--- [Wayland]    |
+  'criolle-pill': `+-- FLOATING LINUX DESKTOP AI ASSISTANT (GTK4 + MULTI-ENGINE) ---------------+
+| [Floating Notch / Chat UI] ---> [Local Pill Server] ---> [Engine Bridge] |
+|                                                                |         |
+|        +-----------------------+-----------------------+-------+         |
+|        v                       v                       v                 |
+|  [Claude & AGY]          [OpenCode CLI]          [Ollama Local]          |
+|   - Agentic Tools         - Session Resume        - Local Models         |
+|        |                       |                       |                 |
+|        +-----------------------+-----------------------+                 |
+|                                |                                         |
+|                                v                                         |
+|             [Isolated Sessions & Read-Only /bg Tasks]                    |
 +--------------------------------------------------------------------------+`,
 };
 
