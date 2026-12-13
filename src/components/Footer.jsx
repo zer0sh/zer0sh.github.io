@@ -8,7 +8,7 @@ export const Footer = () => {
 
   return (
     <footer className="mt-20 border-t border-[#131722] py-12 sm:py-14 font-mono text-[0.8rem] tracking-[0.08em] uppercase text-[#64748b]">
-      <div className="max-w-[1250px] mx-auto px-6 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="max-w-[1250px] mx-auto px-6 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
           <span>{lang === 'es' ? 'CREADO POR' : 'BUILT BY'}</span>
           <span className="block text-white font-bold mt-1">Steven ML</span>
@@ -22,6 +22,17 @@ export const Footer = () => {
             className="block text-white font-bold hover:text-[#10b981] mt-1 transition-colors"
           >
             github.com/zer0sh
+          </a>
+        </div>
+        <div>
+          <span>INSTAGRAM</span>
+          <a
+            href="https://instagram.com/zer0sh.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-white font-bold hover:text-[#10b981] mt-1 transition-colors"
+          >
+            @zer0sh.dev
           </a>
         </div>
         <div>

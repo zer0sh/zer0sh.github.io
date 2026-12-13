@@ -12,6 +12,12 @@ export const Contact = () => {
       href: 'https://github.com/zer0sh',
     },
     {
+      key: 'instagram',
+      label: 'Instagram',
+      value: '@zer0sh.dev',
+      href: 'https://instagram.com/zer0sh.dev',
+    },
+    {
       key: 'discord',
       label: 'Discord',
       value: 'stephem.dev',
@@ -29,6 +35,11 @@ export const Contact = () => {
     github: {
       protocol: lang === 'es' ? 'PROYECTOS' : 'PROJECTS',
       status: lang === 'es' ? 'EXPLORAR CÓDIGO' : 'EXPLORE REPOS',
+      dotBg: 'bg-[#10b981]',
+    },
+    instagram: {
+      protocol: lang === 'es' ? 'SOCIAL' : 'SOCIAL',
+      status: lang === 'es' ? 'SEGUIR PERFIL' : 'FOLLOW PROFILE',
       dotBg: 'bg-[#10b981]',
     },
     discord: {
@@ -58,7 +69,7 @@ export const Contact = () => {
         {t('contact.description')}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {channels.map((ch) => {
           const meta = channelMeta[ch.key];
           return (

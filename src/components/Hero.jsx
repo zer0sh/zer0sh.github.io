@@ -75,6 +75,15 @@ export const Hero = () => {
           </a>
           <span className="text-[#1e2433]">/</span>
           <a
+            href="https://instagram.com/zer0sh.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#94a3b8] hover:text-[#10b981] transition-colors"
+          >
+            Instagram
+          </a>
+          <span className="text-[#1e2433]">/</span>
+          <a
             href="#/blog"
             className="text-[#94a3b8] hover:text-[#10b981] transition-colors"
           >
