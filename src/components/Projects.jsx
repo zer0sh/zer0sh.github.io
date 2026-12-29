@@ -129,9 +129,31 @@ const TOPOLOGIES = {
 |                                v                                         |
 |             [Isolated Sessions & Read-Only /bg Tasks]                    |
 +--------------------------------------------------------------------------+`,
+
+  'neosyncthing': `+-- NATIVE ANDROID SYNCTHING CLIENT (COMPOSE + GO CORE) -----------------+
+| [Material 3 Compose UI] ---> [Ktor + OkHttp Client] ---> [127.0.0.1]     |
+|                                                                |         |
+|        +-----------------------+-----------------------+-------+         |
+|        v                       v                       v                 |
+| [dataSync Service]      [STGUIAPIKEY Env]      [Event Long-Poll]         |
+|  - Foreground Engine     - Random Auth Gen      - Live Transfer Log      |
+|        |                       |                       |                 |
+|        +-----------------------+-----------------------+                 |
+|                                |                                         |
+|                                v                                         |
+|         [libsyncthingnative.so (Go 1.23+ / 4 ABIs / API 21-35)]          |
++--------------------------------------------------------------------------+`,
 };
 
 const PROJECT_METADATA = {
+  'neosyncthing': {
+    image: '/images/projects/neosyncthing.jpg',
+    badge: 'KOTLIN // COMPOSE // GO_CORE',
+    tagline: 'NATIVE MATERIAL 3 SYNCTHING CLIENT FOR ANDROID',
+    branch: 'git:(main)',
+    runtime: 'Android 5.0–15 (API 21–35) / 4 ABIs',
+    telemetry: 'libsyncthingnative.so · Loopback REST · 16 KB Aligned',
+  },
   'criolle-pill': {
     image: '/images/projects/criolle-pill.png',
     badge: 'PYTHON // GTK4 // LIBADWAITA',
@@ -204,7 +226,7 @@ const BATCHES = [
     lotNumber: '01',
     badge: 'CORE_SYSTEMS',
     label: 'Core Infrastructure & Tools',
-    keys: ['project8', 'project1', 'project7', 'project2'],
+    keys: ['project9', 'project8', 'project1', 'project7', 'project2'],
   },
   {
     id: 'batch-infra',

@@ -260,6 +260,15 @@ const translations = {
         tags: ['Python', 'GTK4', 'Libadwaita', 'Wayland', 'Claude Code', 'Ollama'],
         link: 'https://github.com/zer0sh/criolle-pill',
       },
+      project9: {
+        name: 'neosyncthing',
+        domain: 'Native Android Syncthing Client (Compose + Go)',
+        description: 'A lightweight, native Syncthing client for Android built with Jetpack Compose and Material 3. Runs the official Go core (libsyncthingnative.so) over hardened loopback REST with support for Android 5.0+ (API 21–35).',
+        tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Go Core', 'Android', 'P2P Sync'],
+        link: 'https://github.com/zer0sh/neosyncthing',
+        externalLink: 'https://zer0sh.github.io/neosyncthing/',
+        externalLabel: 'Landing & Docs',
+      },
     },
     dispatches: {
       kicker: 'NOTES & EXPERIENCES',
@@ -559,6 +568,15 @@ const translations = {
         description: 'Un chat flotante tipo notch para agentes de código en Linux (GNOME Wayland e Hyprland). Se conecta a Claude Code, OpenCode y Ollama de forma nativa con GTK4 + Libadwaita, sin Electron.',
         tags: ['Python', 'GTK4', 'Libadwaita', 'Wayland', 'Claude Code', 'Ollama'],
         link: 'https://github.com/zer0sh/criolle-pill',
+      },
+      project9: {
+        name: 'neosyncthing',
+        domain: 'Cliente Nativo de Syncthing para Android (Compose + Go)',
+        description: 'Cliente ligero y nativo de Syncthing para Android construido con Jetpack Compose y Material 3. Ejecuta el núcleo oficial en Go (libsyncthingnative.so) sobre loopback endurecido con soporte desde Android 5.0+ (API 21–35).',
+        tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Go Core', 'Android', 'Sincronización P2P'],
+        link: 'https://github.com/zer0sh/neosyncthing',
+        externalLink: 'https://zer0sh.github.io/neosyncthing/',
+        externalLabel: 'Web y Docs',
       },
     },
     dispatches: {
